@@ -1,0 +1,10 @@
+datasets
+pandas
+numpy
+scikit-learn
+google-generativeai
+groq
+sentence-transformers
+huggingface-hub
+python-dotenv
+ipython

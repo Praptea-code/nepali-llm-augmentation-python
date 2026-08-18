@@ -1,0 +1,15 @@
+# Secrets (NEVER UPLOAD)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# Large data folders (optional, but good practice)
+data/
+*.csv
+*.jsonl
+*.log
