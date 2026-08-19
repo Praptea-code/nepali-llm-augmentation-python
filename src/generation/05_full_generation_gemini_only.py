@@ -143,7 +143,8 @@ for class_name in CLASSES:
             examples = extract_json_array(raw)
             with open(OUTPUT_PATH, "a", encoding="utf-8") as f:
                 for ex in examples:
-                    if isinstance(ex, dict) and "text" in ex and "label" in ex:
+                    if isinstance(ex, dict) and "text" in ex:
+                        ex["label"] = class_name
                         ex["class"] = class_name
                         f.write(json.dumps(ex, ensure_ascii=False) + "\n")
                         n_saved += 1
