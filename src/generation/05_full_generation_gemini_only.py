@@ -1,4 +1,4 @@
-﻿"""Full generation: Groq-only, openai/gpt-oss-20b, 1000 examples per class."""
+﻿"""Full generation: Groq-only, openai/gpt-oss-120b, 1000 examples per class."""
 
 import csv
 import json
@@ -16,7 +16,7 @@ sys.path.insert(0, PROJECT_ROOT)
 
 from src.config import get_groq_key
 
-PROMPT_PATH = os.path.join(PROJECT_ROOT, "prompts", "generation_prompt.md")
+PROMPT_PATH = os.path.join(PROJECT_ROOT, "prompts", "generation_prompt_short.md")
 TRAIN_PATH = os.path.join(PROJECT_ROOT, "data", "train_real.csv")
 LABEL_MAP_PATH = os.path.join(PROJECT_ROOT, "data", "label_mapping.json")
 OUTPUT_PATH = os.path.join(PROJECT_ROOT, "data", "synthetic", "raw_gemini.jsonl")
@@ -42,7 +42,7 @@ BATCH_SIZE = 15
 CALLS_PER_CLASS = (TARGET_PER_CLASS + BATCH_SIZE - 1) // BATCH_SIZE
 DELAY_BETWEEN_CALLS = 3
 MAX_RETRIES = 2
-GROQ_MODEL = "openai/gpt-oss-20b"
+GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 print("Target per class:", TARGET_PER_CLASS)
@@ -87,9 +87,9 @@ def call_groq(prompt):
 def extract_json_array(text):
     text = text.strip()
     text = re.sub(r"<thinking>.*?</thinking>", "", text, flags=re.DOTALL).strip()
-    if text.startswith("`"):
-        text = re.sub(r"^`(?:json)?\s*", "", text)
-        text = re.sub(r"\s*`$", "", text)
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
     match = re.search(r"\[.*\]", text, re.DOTALL)
     if match:
         return json.loads(match.group())
