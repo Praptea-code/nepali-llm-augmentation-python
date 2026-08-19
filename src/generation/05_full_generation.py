@@ -52,7 +52,7 @@ CALLS_PER_CLASS_PER_PROVIDER = CALLS_PER_CLASS // 2
 DELAY_BETWEEN_CALLS = 2
 RETRY_DELAY = 10
 
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.6-flash"
 GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_MODEL_FALLBACK = "openai/gpt-oss-20b"
 
