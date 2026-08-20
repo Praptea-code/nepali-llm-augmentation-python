@@ -1,4 +1,4 @@
-"""02_create_prompt.py
+"""create_prompt.py
 
 Extract 5 high-quality real examples per class from the real training set
 and create the few-shot generation prompt template.

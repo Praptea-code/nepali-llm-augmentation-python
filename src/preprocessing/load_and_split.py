@@ -1,4 +1,4 @@
-"""01_load_and_split.py
+"""load_and_split.py
 
 Load the Nepali News Dataset.
 - First, checks for locally downloaded Parquet files in the data/ folder.

@@ -8,8 +8,18 @@ __pycache__/
 # Virtual environment
 venv/
 
-# Large data folders (optional, but good practice)
+# Data files
 data/
 *.csv
 *.jsonl
+
+# Logs
+logs/
 *.log
+
+# Generated outputs
+outputs/
+
+# IDE
+.vscode/
+.idea/

@@ -11,7 +11,7 @@ PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..
 COMBINED_PATH = os.path.join(PROJECT_ROOT, "data", "synthetic", "raw_combined.jsonl")
 
 if not os.path.exists(COMBINED_PATH):
-    print(f"ERROR: {COMBINED_PATH} not found. Run 05_full_generation.py first.")
+    print(f"ERROR: {COMBINED_PATH} not found. Run full_generation.py first.")
     sys.exit(1)
 
 class_counts = Counter()
